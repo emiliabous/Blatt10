@@ -35,10 +35,13 @@ public class Grid {
 	}
 
 	public void computeNextGen() {
-		Cell[][] oldGridArray = this.gridArray;
 		for (Cell[] row : this.gridArray) {
 			for (Cell c : row) {
-				c.countLivingNeighbours(oldGridArray);
+				c.countLivingNeighbours(this.gridArray);
+			}
+		}
+		for (Cell[] row : this.gridArray) {
+			for (Cell c : row) {
 				c.setAlive(c.getIsAliveNextGen());
 			}
 		}
